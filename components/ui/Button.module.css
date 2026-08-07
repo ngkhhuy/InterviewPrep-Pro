@@ -1,0 +1,141 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.primary {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.primary:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color-hover);
+}
+
+.danger {
+  background-color: var(--color-again-bg);
+  color: var(--color-again);
+  border-color: var(--color-again);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--color-again);
+  color: #ffffff;
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Rating variants */
+.again {
+  background-color: var(--color-again-bg);
+  color: var(--color-again);
+  border-color: var(--color-again);
+}
+
+.again:hover:not(:disabled) {
+  background-color: var(--color-again);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hard {
+  background-color: var(--color-hard-bg);
+  color: var(--color-hard);
+  border-color: var(--color-hard);
+}
+
+.hard:hover:not(:disabled) {
+  background-color: var(--color-hard);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.good {
+  background-color: var(--color-good-bg);
+  color: var(--color-good);
+  border-color: var(--color-good);
+}
+
+.good:hover:not(:disabled) {
+  background-color: var(--color-good);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Sizes */
+.sm {
+  padding: 6px 12px;
+  font-size: var(--text-xs);
+}
+
+.md {
+  padding: 8px 16px;
+  font-size: var(--text-sm);
+}
+
+.lg {
+  padding: 12px 24px;
+  font-size: var(--text-base);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Spinner */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

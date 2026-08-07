@@ -1,0 +1,354 @@
+/* Mock Interview CSS Module - Quiet Confidence */
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Timer */
+.timerContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  background: var(--bg-secondary);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.timerBarTrack {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.timerBarFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s linear, background-color 0.3s ease;
+}
+
+.timerBarFill.normal {
+  background-color: var(--color-timer-normal);
+}
+
+.timerBarFill.warning {
+  background-color: var(--color-timer-warning);
+}
+
+.timerBarFill.danger {
+  background-color: var(--color-timer-danger);
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+.timerText {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-base);
+  min-width: 55px;
+  text-align: right;
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Setup Screen */
+.setupCard {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.setupTitle {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  letter-spacing: var(--tracking-tight);
+}
+
+.setupSubtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.formGroup {
+  margin-bottom: var(--space-6);
+}
+
+.formLabel {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.optionGrid {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.optionBtn {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.optionBtn:hover {
+  border-color: var(--border-color-hover);
+  background: var(--bg-tertiary);
+}
+
+.optionBtn.selected {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.infoBox {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: var(--space-3);
+  line-height: 1.5;
+}
+
+.startBtn {
+  margin-top: var(--space-4);
+}
+
+/* Question Screen */
+.questionCard {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.interviewerHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.questionBubble {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  border-left: 3px solid var(--accent);
+  margin-bottom: var(--space-6);
+}
+
+.questionText {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  letter-spacing: var(--tracking-tight);
+}
+
+.notesArea {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.notesTextarea {
+  width: 100%;
+  min-height: 90px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  resize: vertical;
+}
+
+.notesTextarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.actionRow {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+/* Review Screen */
+.reviewCard {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.answerHeader {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.answerContent {
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.twoButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-color);
+}
+
+.reviewBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  background: transparent;
+}
+
+.reviewBtn:hover {
+  transform: translateY(-1px);
+}
+
+.reviewBtnPass {
+  color: var(--color-good);
+  border-color: var(--color-good);
+  background: var(--color-good-bg);
+}
+
+.reviewBtnPass:hover {
+  background: var(--color-good);
+  color: #ffffff;
+}
+
+.reviewBtnFail {
+  color: var(--color-again);
+  border-color: var(--color-again);
+  background: var(--color-again-bg);
+}
+
+.reviewBtnFail:hover {
+  background: var(--color-again);
+  color: #ffffff;
+}
+
+/* Summary Screen */
+.summaryCard {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.ratioBarContainer {
+  margin: var(--space-6) 0;
+}
+
+.ratioBar {
+  display: flex;
+  height: 12px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.ratioBarPass {
+  background: var(--color-good);
+  transition: width 0.4s ease;
+}
+
+.ratioBarFail {
+  background: var(--color-again);
+  transition: width 0.4s ease;
+}
+
+.ratioLegend {
+  display: flex;
+  justify-content: space-around;
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* Practice Out Loud banner */
+.aloudBanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--accent-light);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-6);
+}
+
+.aloudIcon {
+  color: var(--accent);
+}
+
+.aloudText {
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .twoButtons {
+    grid-template-columns: 1fr;
+  }
+}

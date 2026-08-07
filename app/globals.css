@@ -1,49 +1,192 @@
+/* ============================================
+   DESIGN SYSTEM TOKENS - "Quiet Confidence"
+   Premium, Minimal, Editorial Style
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Nền — ấm, trung tính, không xám lạnh */
+  --bg-primary: #FAF9F7;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F2F0EC;
+  --text-primary: #16181D;
+  --text-secondary: #5E6069;
+  --text-muted: #9799A1;
+  --border-color: #E8E6E1;
+  --border-color-hover: #D8D5CE;
+
+  /* Accent — xanh navy trầm, KHÔNG phải indigo #4f46e5 mặc định */
+  --accent: #2F3A8F;
+  --accent-hover: #242D70;
+  --accent-light: #EEF0FA;
+
+  /* Gold — dùng RIÊNG cho streak & khoảnh khắc premium */
+  --color-gold: #B08D57;
+  --color-gold-light: #F5EDE0;
+
+  /* Rating — tông đất (earthy), bớt chói */
+  --color-again: #B4432B;
+  --color-again-hover: #96371F;
+  --color-again-bg: #FBF0ED;
+  --color-hard: #A66E2A;
+  --color-hard-hover: #8A5A21;
+  --color-hard-bg: #FBF3E6;
+  --color-good: #3F7D58;
+  --color-good-hover: #326647;
+  --color-good-bg: #EEF6F0;
+
+  --color-timer-normal: #3F7D58;
+  --color-timer-warning: #A66E2A;
+  --color-timer-danger: #B4432B;
+  --color-streak: var(--color-gold);
+
+  /* Shadow — rất nhẹ, phân cấp, ưu tiên border */
+  --shadow-sm: 0 1px 2px rgba(20, 18, 12, 0.04);
+  --shadow-md: 0 2px 8px rgba(20, 18, 12, 0.06);
+  --shadow-lg: 0 8px 24px rgba(20, 18, 12, 0.08);
+  --shadow-xl: 0 16px 40px rgba(20, 18, 12, 0.10);
+
+  /* Border radius — bo góc vừa phải (8-14px) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.25rem;
+
+  --tracking-tight: -0.02em;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --max-content-width: 900px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark mode */
+[data-theme='dark'] {
+  --bg-primary: #0B0C10;
+  --bg-secondary: #16171D;
+  --bg-tertiary: #1E1F27;
+  --text-primary: #F2F1ED;
+  --text-secondary: #A6A8B3;
+  --text-muted: #6E707A;
+  --border-color: #26272F;
+  --border-color-hover: #34363F;
+
+  --accent: #7C89E8;
+  --accent-hover: #97A2ED;
+  --accent-light: #1B1E3D;
+
+  --color-gold: #D4AF7A;
+  --color-gold-light: #2A2418;
+
+  --color-again-bg: #2E1A16;
+  --color-hard-bg: #2C2213;
+  --color-good-bg: #14261B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* ============================================
+   CSS RESET & BASE STYLES
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
   text-decoration: none;
+  transition: color var(--transition-fast);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+a:hover {
+  color: var(--accent-hover);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

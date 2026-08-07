@@ -1,0 +1,244 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// AUTH MODELS (NextAuth required)
+// ============================================
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================
+// USER MODEL
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+
+  // Settings (JSON)
+  dailyNewCardLimit Int     @default(10)
+  darkMode          Boolean @default(true)
+  keyboardShortcuts Boolean @default(true)
+  emailReminder     Boolean @default(false)
+  reminderTime      String  @default("08:00")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  accounts        Account[]
+  sessions        Session[]
+  cardProgress    UserCardProgress[]
+  studySessions   StudySession[]
+  dailyStats      DailyStats[]
+  customQuestions Question[]         @relation("CreatedByUser")
+}
+
+// ============================================
+// QUESTION MODEL
+// ============================================
+
+enum QuestionType {
+  behavioral
+  technical
+  situational
+  brainteaser
+}
+
+enum DifficultyLevel {
+  easy
+  medium
+  hard
+}
+
+model Question {
+  id               String          @id @default(cuid())
+  type             QuestionType
+  topic            String
+  tags             String[]        // ["amazon", "star_method", "arrays"]
+  questionText     String          @db.Text
+  answerText       String          @db.Text
+  keyPoints        String[]        // ["ý chính 1", "ý chính 2"]
+  cueKeywords      String[]        // ["từ khóa gợi ý 1", "từ khóa 2"]
+  defaultTimeLimit Int             @default(60) // giây
+  difficultyLevel  DifficultyLevel @default(medium)
+
+  isDefault Boolean @default(true) // true = câu hỏi hệ thống, false = user tạo
+  createdBy String? // null = admin/system
+  creator   User?   @relation("CreatedByUser", fields: [createdBy], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  cardProgress   UserCardProgress[]
+  sessionReviews SessionReview[]
+
+  @@index([type])
+  @@index([topic])
+  @@index([difficultyLevel])
+}
+
+// ============================================
+// SRS PROGRESS MODEL (Xương sống của hệ thống)
+// ============================================
+
+enum CardStatus {
+  new_card    // Chưa từng ôn (dùng new_card vì "new" là reserved word)
+  learning    // Đang học mới (interval < 1 ngày)
+  review      // Ôn theo lịch SRS
+  relearning  // Đã quên, đang học lại
+}
+
+enum Rating {
+  again // Quên
+  hard  // Khó
+  good  // Dễ
+}
+
+model UserCardProgress {
+  id        String @id @default(cuid())
+  userId    String
+  questionId String
+
+  easeFactor Float      @default(2.5)
+  interval   Float      @default(0)    // ngày (có thể là phân số cho interval < 1 ngày)
+  repetitions Int       @default(0)
+  status     CardStatus @default(new_card)
+
+  nextReviewDate DateTime?
+  lastReviewDate DateTime?
+  lastRating     Rating?
+
+  totalReviews Int @default(0)
+  againCount   Int @default(0)
+  hardCount    Int @default(0)
+  goodCount    Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId, nextReviewDate])
+  @@index([userId, status])
+}
+
+// ============================================
+// STUDY SESSION MODELS
+// ============================================
+
+enum StudyMode {
+  flashcard
+  mock_interview
+  topic_review
+  practice_out_loud
+}
+
+model StudySession {
+  id     String    @id @default(cuid())
+  userId String
+  mode   StudyMode
+
+  topicFilter String?  // null = tất cả chủ đề
+  totalCards   Int      @default(0)
+  againCount   Int      @default(0)
+  hardCount    Int      @default(0)
+  goodCount    Int      @default(0)
+  averageTimePerCard Float @default(0)
+
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviews SessionReview[]
+
+  @@index([userId, startedAt])
+}
+
+model SessionReview {
+  id        String @id @default(cuid())
+  sessionId String
+  questionId String
+
+  rating         Rating
+  timeSpent      Int      @default(0) // giây
+  usedCue        Boolean  @default(false)
+  checkedKeyPoints Int[]  // index các ý chính đã tick [0, 2, 3]
+  userNotes      String?  @db.Text
+
+  reviewedAt DateTime @default(now())
+
+  session  StudySession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question Question     @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+}
+
+// ============================================
+// DAILY STATS MODEL (cho Dashboard & Streak)
+// ============================================
+
+model DailyStats {
+  id     String   @id @default(cuid())
+  userId String
+  date   DateTime @db.Date
+
+  newCardsStudied    Int @default(0)
+  reviewCardsStudied Int @default(0)
+  againCount         Int @default(0)
+  hardCount          Int @default(0)
+  goodCount          Int @default(0)
+  totalStudyTimeSeconds Int @default(0)
+  streakDay          Int @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}

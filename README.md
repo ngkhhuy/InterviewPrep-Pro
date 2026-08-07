@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InterviewPrep Pro 🎯
 
-## Getting Started
+Nền tảng luyện phỏng vấn thông minh sử dụng thuật toán **Spaced Repetition (SM-2)**.
 
-First, run the development server:
+## 🚀 Tính năng nổi bật
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- 📚 **Flashcard thông minh**: Ôn tập câu hỏi phỏng vấn với thuật toán SM-2, hỗ trợ Markdown, checklist ý chính và phím tắt tiện lợi.
+- 🎯 **Mock Interview**: Phỏng vấn giả lập với đồng hồ đếm ngược thời gian thực, đánh giá phản xạ.
+- 🎤 **Practice Out Loud**: Luyện tập trả lời THÀNH TIẾNG rèn kỹ năng diễn đạt.
+- 📂 **Ôn tập theo chủ đề**: Luyện tập tập trung theo Behavioral, Technical, Situational, Brainteaser.
+- 📊 **Dashboard & Streak**: Theo dõi chuỗi ngày ôn tập liên tiếp, biểu đồ tiến độ 7 ngày và kỷ lục cá nhân.
+- 📖 **Thư viện câu hỏi (CRUD)**: Tìm kiếm full-text, bộ lọc đa dạng, tùy chỉnh và thêm câu hỏi mới.
+- ⚙️ **Cài đặt & Giao diện**: Hỗ trợ Dark/Light mode, tùy chỉnh số thẻ mỗi ngày, quản lý tài khoản.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: Next.js 14+ (App Router), React 19
+- **Language**: TypeScript
+- **Database**: PostgreSQL + Prisma 7 (PrismaPg adapter)
+- **Authentication**: NextAuth.js v5 (Credentials + JWT)
+- **Styling**: Vanilla CSS (CSS Modules) — CSS Custom Properties
+- **Charts**: Recharts
+- **Test**: Vitest
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Hướng dẫn cài đặt & Chạy ứng dụng
 
-## Learn More
+### Yêu cầu tiên quyết
+- Node.js 18+
+- Cơ sở dữ liệu PostgreSQL
 
-To learn more about Next.js, take a look at the following resources:
+### Các bước thực hiện
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone repository:**
+   ```bash
+   git clone <repo-url>
+   cd itv
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Cài đặt dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Cấu hình môi trường (`.env`):**
+   Tạo file `.env` từ `.env.example` và điền:
+   ```env
+   DATABASE_URL="postgresql://user:password@localhost:5432/interviewprep"
+   NEXTAUTH_SECRET="your-super-secret-key"
+   NEXTAUTH_URL="http://localhost:3000"
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Khởi tạo cơ sở dữ liệu:**
+   ```bash
+   npx prisma db push
+   npx prisma db seed
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Chạy dev server:**
+   ```bash
+   npm run dev
+   ```
+   Truy cập [http://localhost:3000](http://localhost:3000)
+
+6. **Chạy unit tests:**
+   ```bash
+   npm run test
+   ```
+
+7. **Build ứng dụng:**
+   ```bash
+   npm run build
+   ```
+
+---
+
+Build with ❤️ by NgKhHuy
