@@ -28,6 +28,7 @@ export interface SRSUpdate {
 // Question Types
 export type QuestionType = 'behavioral' | 'technical' | 'situational' | 'brainteaser'
 export type DifficultyLevel = 'easy' | 'medium' | 'hard'
+export type ExperienceLevel = 'intern' | 'fresher' | 'junior' | 'mid' | 'senior' | 'lead'
 export type StudyMode = 'flashcard' | 'mock_interview' | 'topic_review' | 'practice_out_loud'
 
 export interface Question {
@@ -41,6 +42,8 @@ export interface Question {
   cueKeywords: string[]
   defaultTimeLimit: number
   difficultyLevel: DifficultyLevel
+  experienceLevel: ExperienceLevel
+  targetRole: string
   isDefault: boolean
   createdBy: string | null
   createdAt: Date

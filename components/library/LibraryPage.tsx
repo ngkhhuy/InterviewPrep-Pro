@@ -51,6 +51,8 @@ export default function LibraryPage() {
   const [selectedType, setSelectedType] = useState('')
   const [selectedTopic, setSelectedTopic] = useState('')
   const [selectedDifficulty, setSelectedDifficulty] = useState('')
+  const [selectedExperienceLevel, setSelectedExperienceLevel] = useState('')
+  const [selectedTargetRole, setSelectedTargetRole] = useState('')
   const [sortOrder, setSortOrder] = useState('newest')
 
   // Expanded card state
@@ -84,6 +86,8 @@ export default function LibraryPage() {
         type: selectedType,
         topic: selectedTopic,
         difficulty: selectedDifficulty,
+        experienceLevel: selectedExperienceLevel,
+        targetRole: selectedTargetRole,
         sort: sortOrder,
         page: String(page),
         limit: '10',
@@ -103,7 +107,7 @@ export default function LibraryPage() {
     } finally {
       setLoading(false)
     }
-  }, [debouncedSearch, selectedType, selectedTopic, selectedDifficulty, sortOrder, page, showToast])
+  }, [debouncedSearch, selectedType, selectedTopic, selectedDifficulty, selectedExperienceLevel, selectedTargetRole, sortOrder, page, showToast])
 
   useEffect(() => {
     loadQuestions()
@@ -192,6 +196,34 @@ export default function LibraryPage() {
             <option value="hard">Hard</option>
           </select>
 
+          <select
+            className={styles.selectInput}
+            value={selectedExperienceLevel}
+            onChange={(e) => { setSelectedExperienceLevel(e.target.value); setPage(1); }}
+          >
+            <option value="">Tất cả cấp bậc</option>
+            <option value="intern">Intern</option>
+            <option value="fresher">Fresher</option>
+            <option value="junior">Junior</option>
+            <option value="mid">Mid-level</option>
+            <option value="senior">Senior</option>
+            <option value="lead">Lead / Manager</option>
+          </select>
+
+          <select
+            className={styles.selectInput}
+            value={selectedTargetRole}
+            onChange={(e) => { setSelectedTargetRole(e.target.value); setPage(1); }}
+          >
+            <option value="">Tất cả vị trí</option>
+            <option value="fullstack">Fullstack</option>
+            <option value="frontend">Frontend</option>
+            <option value="backend">Backend</option>
+            <option value="devops">DevOps</option>
+            <option value="mobile">Mobile</option>
+            <option value="general">Chung (General)</option>
+          </select>
+
           <span style={{ marginLeft: 'auto', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>SẮP XẾP:</span>
           <select
             className={styles.selectInput}
@@ -241,6 +273,8 @@ export default function LibraryPage() {
                   <Badge variant="default">{q.type}</Badge>
                   <Badge variant="default">{q.topic}</Badge>
                   <Badge variant={q.difficultyLevel}>{q.difficultyLevel}</Badge>
+                  {q.experienceLevel && <Badge variant="situational">{q.experienceLevel}</Badge>}
+                  {q.targetRole && <Badge variant="default">{q.targetRole}</Badge>}
                   {!q.isDefault && <Badge variant="situational">User Created</Badge>}
 
                   <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)' }}>

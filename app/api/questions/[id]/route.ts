@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/db'
-import type { QuestionType, DifficultyLevel } from '@prisma/client'
+import type { QuestionType, DifficultyLevel, ExperienceLevel } from '@prisma/client'
 
 export async function GET(
   request: Request,
@@ -79,6 +79,8 @@ export async function PUT(
       cueKeywords,
       defaultTimeLimit,
       difficultyLevel,
+      experienceLevel,
+      targetRole,
     } = body
 
     const updated = await prisma.question.update({
@@ -93,6 +95,8 @@ export async function PUT(
         cueKeywords,
         defaultTimeLimit: defaultTimeLimit ? parseInt(defaultTimeLimit, 10) : 90,
         difficultyLevel: difficultyLevel as DifficultyLevel,
+        experienceLevel: (experienceLevel as ExperienceLevel) || undefined,
+        targetRole: targetRole || undefined,
       },
     })
 

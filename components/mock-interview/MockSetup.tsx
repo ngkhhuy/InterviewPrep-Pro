@@ -7,7 +7,13 @@ import styles from './MockInterview.module.css'
 
 interface MockSetupProps {
   initialTopic?: string
-  onStart: (config: { questionCount: number; topics: string[]; timePerQuestion: number | null }) => void
+  onStart: (config: {
+    questionCount: number
+    topics: string[]
+    timePerQuestion: number | null
+    experienceLevel?: string
+    targetRole?: string
+  }) => void
   loading?: boolean
 }
 
@@ -17,12 +23,33 @@ export default function MockSetup({ initialTopic, onStart, loading }: MockSetupP
     initialTopic ? [initialTopic] : []
   )
   const [timeMode, setTimeMode] = useState<'default' | '30' | '60' | '90' | '120'>('default')
+  const [experienceLevel, setExperienceLevel] = useState<string>('')
+  const [targetRole, setTargetRole] = useState<string>('')
 
   const availableTopics = [
     { id: 'behavioral', label: 'Behavioral' },
     { id: 'technical', label: 'Technical' },
     { id: 'situational', label: 'Situational' },
     { id: 'brainteaser', label: 'Brainteaser' },
+  ]
+
+  const availableLevels = [
+    { id: '', label: 'Tất cả cấp bậc' },
+    { id: 'intern', label: 'Intern' },
+    { id: 'fresher', label: 'Fresher' },
+    { id: 'junior', label: 'Junior' },
+    { id: 'mid', label: 'Mid-level' },
+    { id: 'senior', label: 'Senior' },
+    { id: 'lead', label: 'Lead / Manager' },
+  ]
+
+  const availableRoles = [
+    { id: '', label: 'Tất cả vị trí' },
+    { id: 'fullstack', label: 'Fullstack' },
+    { id: 'frontend', label: 'Frontend' },
+    { id: 'backend', label: 'Backend' },
+    { id: 'devops', label: 'DevOps' },
+    { id: 'mobile', label: 'Mobile' },
   ]
 
   const toggleTopic = (topicId: string) => {
@@ -40,6 +67,8 @@ export default function MockSetup({ initialTopic, onStart, loading }: MockSetupP
       questionCount,
       topics: selectedTopics,
       timePerQuestion,
+      experienceLevel: experienceLevel || undefined,
+      targetRole: targetRole || undefined,
     })
   }
 
@@ -65,6 +94,40 @@ export default function MockSetup({ initialTopic, onStart, loading }: MockSetupP
               onClick={() => setQuestionCount(count)}
             >
               {count} câu
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Cấp bậc */}
+      <div className={styles.formGroup}>
+        <label className={styles.formLabel}>Cấp bậc phỏng vấn:</label>
+        <div className={styles.optionGrid}>
+          {availableLevels.map((lvl) => (
+            <button
+              key={lvl.id}
+              type="button"
+              className={`${styles.optionBtn} ${experienceLevel === lvl.id ? styles.selected : ''}`}
+              onClick={() => setExperienceLevel(lvl.id)}
+            >
+              {lvl.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Vị trí */}
+      <div className={styles.formGroup}>
+        <label className={styles.formLabel}>Vị trí ứng tuyển (Role):</label>
+        <div className={styles.optionGrid}>
+          {availableRoles.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              className={`${styles.optionBtn} ${targetRole === r.id ? styles.selected : ''}`}
+              onClick={() => setTargetRole(r.id)}
+            >
+              {r.label}
             </button>
           ))}
         </div>
