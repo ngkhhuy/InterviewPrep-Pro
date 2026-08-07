@@ -81,6 +81,15 @@ model User {
 // QUESTION MODEL
 // ============================================
 
+enum ExperienceLevel {
+  intern
+  fresher
+  junior
+  mid
+  senior
+  lead
+}
+
 enum QuestionType {
   behavioral
   technical
@@ -105,6 +114,8 @@ model Question {
   cueKeywords      String[]        // ["từ khóa gợi ý 1", "từ khóa 2"]
   defaultTimeLimit Int             @default(60) // giây
   difficultyLevel  DifficultyLevel @default(medium)
+  experienceLevel  ExperienceLevel @default(fresher)
+  targetRole       String          @default("general")
 
   isDefault Boolean @default(true) // true = câu hỏi hệ thống, false = user tạo
   createdBy String? // null = admin/system
@@ -120,6 +131,8 @@ model Question {
   @@index([type])
   @@index([topic])
   @@index([difficultyLevel])
+  @@index([experienceLevel])
+  @@index([targetRole])
 }
 
 // ============================================

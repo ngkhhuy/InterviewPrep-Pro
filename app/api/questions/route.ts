@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/db'
-import type { QuestionType, DifficultyLevel, Prisma } from '@prisma/client'
+import type { QuestionType, DifficultyLevel, ExperienceLevel, Prisma } from '@prisma/client'
 
 export async function GET(request: Request) {
   try {
@@ -15,6 +15,8 @@ export async function GET(request: Request) {
     const type = searchParams.get('type') || ''
     const topic = searchParams.get('topic') || ''
     const difficulty = searchParams.get('difficulty') || ''
+    const experienceLevel = searchParams.get('experienceLevel') || ''
+    const targetRole = searchParams.get('targetRole') || ''
     const sort = searchParams.get('sort') || 'newest'
     const page = parseInt(searchParams.get('page') || '1', 10)
     const limit = parseInt(searchParams.get('limit') || '20', 10)
@@ -40,6 +42,14 @@ export async function GET(request: Request) {
 
     if (difficulty && ['easy', 'medium', 'hard'].includes(difficulty)) {
       where.difficultyLevel = difficulty as DifficultyLevel
+    }
+
+    if (experienceLevel && ['intern', 'fresher', 'junior', 'mid', 'senior', 'lead'].includes(experienceLevel)) {
+      where.experienceLevel = experienceLevel as ExperienceLevel
+    }
+
+    if (targetRole) {
+      where.targetRole = targetRole
     }
 
     // Order by
@@ -112,6 +122,8 @@ export async function POST(request: Request) {
       cueKeywords,
       defaultTimeLimit,
       difficultyLevel,
+      experienceLevel,
+      targetRole,
     } = body
 
     if (!questionText || questionText.trim().length < 10) {
@@ -132,6 +144,8 @@ export async function POST(request: Request) {
         cueKeywords: cueKeywords || [],
         defaultTimeLimit: defaultTimeLimit ? parseInt(defaultTimeLimit, 10) : 90,
         difficultyLevel: (difficultyLevel as DifficultyLevel) || 'medium',
+        experienceLevel: (experienceLevel as ExperienceLevel) || 'fresher',
+        targetRole: targetRole || 'general',
         isDefault: false,
         createdBy: session.user.id,
       },

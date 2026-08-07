@@ -11,6 +11,8 @@ export async function GET(request: Request) {
 
     const { searchParams } = new URL(request.url)
     const topic = searchParams.get('topic')
+    const experienceLevel = searchParams.get('experienceLevel')
+    const targetRole = searchParams.get('targetRole')
 
     let cards = await getDueCards(session.user.id)
 
@@ -19,6 +21,16 @@ export async function GET(request: Request) {
       cards = cards.filter(
         (card) => card.type === topic || card.topic === topic
       )
+    }
+
+    // Filter by experience level if specified
+    if (experienceLevel) {
+      cards = cards.filter((card) => card.experienceLevel === experienceLevel)
+    }
+
+    // Filter by target role if specified
+    if (targetRole) {
+      cards = cards.filter((card) => card.targetRole === targetRole)
     }
 
     // Calculate stats

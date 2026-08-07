@@ -55,6 +55,8 @@ export default function MockInterviewPage({ initialTopic }: MockInterviewPagePro
     questionCount: number
     topics: string[]
     timePerQuestion: number | null
+    experienceLevel?: string
+    targetRole?: string
   }) => {
     setLoading(true)
     try {

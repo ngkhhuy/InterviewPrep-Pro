@@ -3,7 +3,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/db'
 import { createNewCardProgress } from '@/lib/srs'
 import type { CardWithQuestion } from '@/types'
-import type { QuestionType } from '@prisma/client'
+import type { QuestionType, ExperienceLevel } from '@prisma/client'
 
 export async function POST(request: Request) {
   try {
@@ -16,6 +16,8 @@ export async function POST(request: Request) {
     const questionCount = body.questionCount ?? 10
     const topics: string[] = body.topics ?? []
     const timePerQuestion: number | null = body.timePerQuestion ?? null
+    const experienceLevel: string | null = body.experienceLevel ?? null
+    const targetRole: string | null = body.targetRole ?? null
 
     // Build where clause for questions
     const whereClause: Record<string, unknown> = {}
@@ -24,6 +26,14 @@ export async function POST(request: Request) {
         { type: { in: topics as QuestionType[] } },
         { topic: { in: topics } },
       ]
+    }
+
+    if (experienceLevel && ['intern', 'fresher', 'junior', 'mid', 'senior', 'lead'].includes(experienceLevel)) {
+      whereClause.experienceLevel = experienceLevel as ExperienceLevel
+    }
+
+    if (targetRole) {
+      whereClause.targetRole = targetRole
     }
 
     // Fetch matching questions

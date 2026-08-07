@@ -33,6 +33,8 @@ export default function QuestionFormModal({
     cueKeywords: '',
     defaultTimeLimit: '90',
     difficultyLevel: 'medium',
+    experienceLevel: 'fresher',
+    targetRole: 'fullstack',
   })
 
   useEffect(() => {
@@ -47,6 +49,8 @@ export default function QuestionFormModal({
         cueKeywords: initialQuestion.cueKeywords.join(', '),
         defaultTimeLimit: String(initialQuestion.defaultTimeLimit),
         difficultyLevel: initialQuestion.difficultyLevel,
+        experienceLevel: initialQuestion.experienceLevel || 'fresher',
+        targetRole: initialQuestion.targetRole || 'fullstack',
       })
     } else {
       setFormData({
@@ -59,6 +63,8 @@ export default function QuestionFormModal({
         cueKeywords: '',
         defaultTimeLimit: '90',
         difficultyLevel: 'medium',
+        experienceLevel: 'fresher',
+        targetRole: 'fullstack',
       })
     }
   }, [initialQuestion, isOpen])
@@ -88,6 +94,8 @@ export default function QuestionFormModal({
       cueKeywords: formData.cueKeywords.split(',').map((c) => c.trim()).filter(Boolean),
       defaultTimeLimit: parseInt(formData.defaultTimeLimit, 10) || 90,
       difficultyLevel: formData.difficultyLevel,
+      experienceLevel: formData.experienceLevel,
+      targetRole: formData.targetRole.trim(),
     }
 
     try {
@@ -134,7 +142,7 @@ export default function QuestionFormModal({
       }
     >
       <form onSubmit={handleSubmit} className={styles.formGrid}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 'var(--space-3)' }}>
           <div>
             <label className="formLabel" style={{ fontSize: 'var(--text-xs)', fontWeight: 700, display: 'block', marginBottom: 'var(--space-1)', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Loại câu hỏi:</label>
             <select
@@ -162,6 +170,35 @@ export default function QuestionFormModal({
               <option value="medium">Medium</option>
               <option value="hard">Hard</option>
             </select>
+          </div>
+
+          <div>
+            <label className="formLabel" style={{ fontSize: 'var(--text-xs)', fontWeight: 700, display: 'block', marginBottom: 'var(--space-1)', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Cấp bậc:</label>
+            <select
+              className={styles.selectInput}
+              style={{ width: '100%' }}
+              value={formData.experienceLevel}
+              onChange={(e) => setFormData((p) => ({ ...p, experienceLevel: e.target.value }))}
+            >
+              <option value="intern">Intern</option>
+              <option value="fresher">Fresher</option>
+              <option value="junior">Junior</option>
+              <option value="mid">Mid-level</option>
+              <option value="senior">Senior</option>
+              <option value="lead">Lead / Manager</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="formLabel" style={{ fontSize: 'var(--text-xs)', fontWeight: 700, display: 'block', marginBottom: 'var(--space-1)', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Vị trí (Role):</label>
+            <input
+              type="text"
+              className={styles.selectInput}
+              style={{ width: '100%' }}
+              placeholder="fullstack, frontend, backend..."
+              value={formData.targetRole}
+              onChange={(e) => setFormData((p) => ({ ...p, targetRole: e.target.value }))}
+            />
           </div>
         </div>
 

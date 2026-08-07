@@ -44,6 +44,9 @@ export default function TopicReviewPage() {
   const [topics, setTopics] = useState<TopicStat[]>([])
   const [selectedTopic, setSelectedTopic] = useState<{ id: string; label: string; count: number; due: number } | null>(null)
 
+  const [experienceLevel, setExperienceLevel] = useState('')
+  const [targetRole, setTargetRole] = useState('')
+
   useEffect(() => {
     async function loadStats() {
       try {
@@ -83,10 +86,15 @@ export default function TopicReviewPage() {
   const handleChooseMode = (mode: 'flashcard' | 'mock') => {
     if (!selectedTopic) return
 
+    const query = new URLSearchParams()
+    query.set('topic', selectedTopic.id)
+    if (experienceLevel) query.set('experienceLevel', experienceLevel)
+    if (targetRole) query.set('targetRole', targetRole)
+
     if (mode === 'flashcard') {
-      router.push(`/study?topic=${encodeURIComponent(selectedTopic.id)}`)
+      router.push(`/study?${query.toString()}`)
     } else {
-      router.push(`/mock-interview?topic=${encodeURIComponent(selectedTopic.id)}`)
+      router.push(`/mock-interview?${query.toString()}`)
     }
   }
 
