@@ -96,3 +96,19 @@
 .selectInput:focus {
   border-color: var(--accent);
 }
+
+@media (max-width: 600px) {
+  .card {
+    padding: var(--space-4);
+  }
+
+  .settingRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .settingRow > div:last-child {
+    align-self: flex-start;
+  }
+}
