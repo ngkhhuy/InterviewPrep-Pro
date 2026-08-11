@@ -1,4 +1,4 @@
-# InterviewPrep Pro – Hệ thống học phỏng vấn thông minh (Text‑Based)
+# SynapQ – Hệ thống học phỏng vấn thông minh (Text‑Based)
 
 > **Phương châm:** Chủ động hồi tưởng – Lặp lại ngắt quãng – Mô phỏng áp lực thực tế.
 > **Công nghệ:** Không sử dụng nhận diện giọng nói. Tất cả tương tác đều qua văn bản, nút bấm và tự đánh giá.
@@ -712,7 +712,7 @@ Các tính năng có thể phát triển thêm sau khi có người dùng thật
 
 ## Tổng kết
 
-InterviewPrep Pro là một nền tảng **đơn giản về công nghệ nhưng mạnh mẽ về phương pháp**. Bằng cách áp dụng đúng các nguyên lý Active Recall, Spaced Repetition và Metacognition vào luyện phỏng vấn, ứng dụng giúp người dùng:
+SynapQ là một nền tảng **đơn giản về công nghệ nhưng mạnh mẽ về phương pháp**. Bằng cách áp dụng đúng các nguyên lý Active Recall, Spaced Repetition và Metacognition vào luyện phỏng vấn, ứng dụng giúp người dùng:
 
 1. **Nhớ lâu hơn** — Thuật toán SRS đảm bảo ôn đúng lúc sắp quên.
 2. **Tự tin hơn** — Mock Interview với timer giảm stress khi phỏng vấn thật.

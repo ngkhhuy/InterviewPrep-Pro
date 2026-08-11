@@ -8,7 +8,7 @@ import styles from './page.module.css'
 
 export const metadata: Metadata = {
   title: 'Đăng nhập',
-  description: 'Đăng nhập vào InterviewPrep Pro để tiếp tục ôn tập.',
+  description: 'Đăng nhập vào SynapQ để tiếp tục ôn tập.',
 }
 
 export default async function LoginPage() {

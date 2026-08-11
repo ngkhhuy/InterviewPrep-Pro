@@ -27,7 +27,7 @@ export default async function HomePage() {
       <header className={styles.header}>
         <Link href="/" className={styles.logo}>
           <Target className={styles.logoIcon} size={20} />
-          <span>InterviewPrep Pro</span>
+          <span>SynapQ</span>
         </Link>
         <nav className={styles.nav}>
           <Link href="/login" className={styles.navLink}>
@@ -47,7 +47,7 @@ export default async function HomePage() {
 
       {/* Section 2: Tại sao hiệu quả? (3 cards) */}
       <section className={styles.section}>
-        <h2 className={styles.sectionHeading}>Tại sao InterviewPrep Pro hiệu quả?</h2>
+        <h2 className={styles.sectionHeading}>Tại sao SynapQ hiệu quả?</h2>
         <WhyCards />
       </section>
 
@@ -62,9 +62,9 @@ export default async function HomePage() {
         <div className={styles.statsGrid}>
           <div>
             <div className={styles.statNumber}>
-              <CountUpNumber value={60} suffix="+" />
+              <CountUpNumber value={150} suffix="+" />
             </div>
-            <div className={styles.statText}>Câu hỏi phỏng vấn chuẩn Big Tech</div>
+            <div className={styles.statText}>Câu hỏi phỏng vấn chuẩn thực tế</div>
           </div>
 
           <div>
@@ -96,7 +96,7 @@ export default async function HomePage() {
 
       {/* Footer */}
       <footer className={styles.footer}>
-        InterviewPrep Pro · Nền tảng luyện phỏng vấn Spaced Repetition · © 2026
+        SynapQ · Nền tảng luyện phỏng vấn Spaced Repetition · © 2026
       </footer>
     </main>
   )

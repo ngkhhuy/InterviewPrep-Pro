@@ -28,7 +28,7 @@ export default function Header({ user, onToggleSidebar }: HeaderProps) {
         )}
         <Link href="/dashboard" className={styles.logo}>
           <Target size={20} className={styles.logoIcon} />
-          <span>InterviewPrep Pro</span>
+          <span>SynapQ</span>
         </Link>
       </div>
       <div className={styles.right}>

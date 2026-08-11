@@ -40,7 +40,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       <aside className={cn(styles.sidebar, isOpen && styles.open)}>
         <div className={styles.logo}>
           <Target className={styles.logoIcon} size={20} />
-          <span>InterviewPrep Pro</span>
+          <span>SynapQ</span>
         </div>
         <nav className={styles.nav}>
           {navItems.map((item) => {

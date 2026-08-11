@@ -11,14 +11,14 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'InterviewPrep Pro — Luyện phỏng vấn thông minh',
-    template: '%s | InterviewPrep Pro',
+    default: 'SynapQ — Luyện phỏng vấn thông minh với Spaced Repetition',
+    template: '%s | SynapQ',
   },
   description:
     'Luyện tập trả lời câu hỏi phỏng vấn hiệu quả với Spaced Repetition. Flashcard thông minh, Mock Interview với đồng hồ đếm ngược, và theo dõi tiến độ.',
-  keywords: ['interview prep', 'phỏng vấn', 'spaced repetition', 'flashcard', 'mock interview'],
+  keywords: ['synapq', 'interview prep', 'phỏng vấn', 'spaced repetition', 'flashcard', 'mock interview', 'srs'],
   openGraph: {
-    title: 'InterviewPrep Pro — Luyện phỏng vấn thông minh',
+    title: 'SynapQ — Luyện phỏng vấn thông minh',
     description: 'Ghi nhớ câu trả lời. Tự tin khi phỏng vấn.',
     type: 'website',
   },
