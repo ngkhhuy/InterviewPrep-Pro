@@ -8,7 +8,7 @@ import styles from '../login/page.module.css'
 
 export const metadata: Metadata = {
   title: 'Đăng ký',
-  description: 'Tạo tài khoản InterviewPrep Pro để bắt đầu luyện phỏng vấn.',
+  description: 'Tạo tài khoản SynapQ để bắt đầu luyện phỏng vấn.',
 }
 
 export default async function RegisterPage() {

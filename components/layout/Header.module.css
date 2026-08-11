@@ -50,6 +50,14 @@
   color: var(--accent);
 }
 
+.logoImg {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  object-fit: cover;
+  display: block;
+}
+
 .right {
   display: flex;
   align-items: center;

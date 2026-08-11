@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { signOut } from 'next-auth/react'
-import { Menu, LogOut, Target } from 'lucide-react'
+import { Menu, LogOut } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import styles from './Header.module.css'
 
@@ -27,8 +28,15 @@ export default function Header({ user, onToggleSidebar }: HeaderProps) {
           </button>
         )}
         <Link href="/dashboard" className={styles.logo}>
-          <Target size={20} className={styles.logoIcon} />
-          <span>InterviewPrep Pro</span>
+          <Image
+            src="/lgo.jpg"
+            alt="SynapQ Logo"
+            width={24}
+            height={24}
+            className={styles.logoImg}
+            priority
+          />
+          <span>SynapQ</span>
         </Link>
       </div>
       <div className={styles.right}>

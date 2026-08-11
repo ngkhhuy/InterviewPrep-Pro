@@ -1,4 +1,4 @@
-# InterviewPrep Pro 🎯
+# SynapQ 🎯
 
 Nền tảng luyện phỏng vấn thông minh sử dụng thuật toán **Spaced Repetition (SM-2)**.
 
