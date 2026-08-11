@@ -17,10 +17,16 @@ export const metadata: Metadata = {
   description:
     'Luyện tập trả lời câu hỏi phỏng vấn hiệu quả với Spaced Repetition. Flashcard thông minh, Mock Interview với đồng hồ đếm ngược, và theo dõi tiến độ.',
   keywords: ['synapq', 'interview prep', 'phỏng vấn', 'spaced repetition', 'flashcard', 'mock interview', 'srs'],
+  icons: {
+    icon: '/lgo.jpg',
+    shortcut: '/lgo.jpg',
+    apple: '/lgo.jpg',
+  },
   openGraph: {
     title: 'SynapQ — Luyện phỏng vấn thông minh',
     description: 'Ghi nhớ câu trả lời. Tự tin khi phỏng vấn.',
     type: 'website',
+    images: ['/lgo.jpg'],
   },
 }
 

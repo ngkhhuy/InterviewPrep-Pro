@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard,
@@ -39,7 +40,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
       <aside className={cn(styles.sidebar, isOpen && styles.open)}>
         <div className={styles.logo}>
-          <Target className={styles.logoIcon} size={20} />
+          <Image
+            src="/lgo.jpg"
+            alt="SynapQ Logo"
+            width={24}
+            height={24}
+            className={styles.logoImg}
+            priority
+          />
           <span>SynapQ</span>
         </div>
         <nav className={styles.nav}>

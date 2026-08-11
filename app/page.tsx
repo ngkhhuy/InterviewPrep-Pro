@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
+import Image from 'next/image'
 import Link from 'next/link'
-import { Target, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import AuroraGlow from '@/components/landing/AuroraGlow'
 import AnimatedHeroText from '@/components/landing/AnimatedHeroText'
 import TiltFlashcardPreview from '@/components/landing/TiltFlashcardPreview'
@@ -26,7 +27,14 @@ export default async function HomePage() {
       {/* Header Navigation */}
       <header className={styles.header}>
         <Link href="/" className={styles.logo}>
-          <Target className={styles.logoIcon} size={20} />
+          <Image
+            src="/lgo.jpg"
+            alt="SynapQ Logo"
+            width={26}
+            height={26}
+            className={styles.logoImg}
+            priority
+          />
           <span>SynapQ</span>
         </Link>
         <nav className={styles.nav}>
