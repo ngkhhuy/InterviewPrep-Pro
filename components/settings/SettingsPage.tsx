@@ -156,7 +156,8 @@ export default function SettingsPage() {
       if (!res.ok) throw new Error('Delete account failed')
 
       showToast('Tài khoản đã được xóa vĩnh viễn', 'info')
-      signOut({ callbackUrl: '/' })
+      await signOut({ redirect: false })
+      window.location.href = '/'
     } catch (err) {
       setDeleteError((err as Error).message)
     }

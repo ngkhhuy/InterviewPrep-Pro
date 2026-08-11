@@ -50,7 +50,10 @@ export default function Header({ user, onToggleSidebar }: HeaderProps) {
           )}
           <button
             className={styles.logout}
-            onClick={() => signOut({ callbackUrl: '/' })}
+            onClick={async () => {
+              await signOut({ redirect: false })
+              window.location.href = '/'
+            }}
             title="Đăng xuất"
           >
             <LogOut size={16} strokeWidth={1.5} />
